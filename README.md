@@ -1,82 +1,35 @@
 # Locked-in Site
 
-A Node.js Express application for selling downloadable software with PayPal payment integration and Google Drive file hosting.
-
 ## Features
 
-- PayPal payment processing
-- Secure file downloads from Google Drive
-- Static file serving
-- Environment-based configuration
+- PayPal checkout for the Locked-In Focus App
+- PayPal order verification before download
+- Private GitHub Release downloads for Windows and Linux
 
 ## Local Development
 
 1. Clone the repository
 2. Install dependencies: `npm install`
-3. Set up environment variables (see Environment Variables section)
-4. Run locally: `npm start`
+3. Configure the environment variables below
+4. Run the local storefront and API: `npm run dev`
+
+The local server loads `.env`, serves the storefront, and runs the same download handler used by the Vercel deployment. Do not use real PayPal orders during local UI testing.
 
 ## Environment Variables
 
-Create a `.env` file in the root directory with:
+Configure these values in Vercel for deployment (or in a local `.env` file):
 
 ```env
 PAYPAL_CLIENT_ID=your_paypal_client_id
-PAYPAL_SECRET=your_paypal_secret
-GOOGLE_CLIENT_EMAIL=your_service_account_email
-GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nyour_private_key\n-----END PRIVATE KEY-----"
-GOOGLE_PRIVATE_KEY_ID=your_private_key_id
-GOOGLE_CLIENT_ID=your_client_id
-GOOGLE_PROJECT_ID=your_project_id
+PAYPAL_CLIENT_SECRET=your_paypal_client_secret
+PAYPAL_ENV=live
+GITHUB_TOKEN=your_fine_grained_token_with_contents_read_access
+REDIS_URL=rediss://default:your_redis_password@your-redis-host:your-port
 ```
 
-## Deployment
-
-### Heroku
-
-1. Push your code to GitHub
-2. Connect Heroku to your GitHub repo
-3. Set environment variables in Heroku dashboard
-4. Deploy
-
-### Railway
-
-1. Connect your GitHub repo to Railway
-2. Set environment variables in Railway dashboard
-3. Deploy automatically
-
-### Render
-
-1. Connect your GitHub repo to Render
-2. Set environment variables in Render dashboard
-3. Deploy
-
-### Vercel (Serverless)
-
-1. Push your code to GitHub
-2. Connect Vercel to your GitHub repo
-3. Set environment variables in Vercel dashboard
-4. Deploy (static files served automatically, API routes in `/api` run serverlessly)
-2. Set environment variables in Render dashboard
-3. Deploy
-
-### DigitalOcean App Platform
-
-1. Connect your GitHub repo
-2. Set environment variables
-3. Deploy
-
-## Google Drive Setup
-
-1. Create a Google Cloud Project
-2. Enable Google Drive API
-3. Create a Service Account
-4. Download the JSON key file
-5. Share your file with the service account email
-6. Copy the file ID from the shareable link
+Use a fine-grained GitHub token scoped to the private `flitz123/Locked-in-focus-app` repository with **Contents: Read-only** permission. Keep it server-side; never add it to frontend code. `REDIS_URL` is the native Redis connection URL used to prevent reuse of a completed order. Set the same variables in Vercel's environment settings.
 
 ## Security
 
-- Never commit `.env` files or `service-account.json` to version control
-- Use environment variables for all sensitive data
-- The `.gitignore` file excludes sensitive files
+- Never commit `.env` files or access tokens
+- Configure PayPal, GitHub, and KV credentials as deployment secrets
