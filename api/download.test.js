@@ -22,6 +22,13 @@ const orders = {
       amount: { value: '15.00', currency_code: 'USD' }
     }]
   },
+  MACOSORDER123: {
+    status: 'COMPLETED',
+    purchase_units: [{
+      custom_id: 'macos',
+      amount: { value: '15.00', currency_code: 'USD' }
+    }]
+  },
   PLATFORMMISMATCH1: {
     status: 'COMPLETED',
     purchase_units: [{
@@ -56,16 +63,24 @@ globalThis.fetch = async (input, options = {}) => {
         {
           name: 'Locked-In-Focus-windows-x64.zip',
           url: 'https://api.github.com/repos/flitz123/Locked-in-focus-app/releases/assets/2'
+        },
+        {
+          name: 'Locked-In-Focus-macos-arm64.zip',
+          url: 'https://api.github.com/repos/flitz123/Locked-in-focus-app/releases/assets/3'
         }
       ]
     });
   }
   if (url.includes('/releases/assets/')) {
-    const platform = url.endsWith('/1') ? 'linux' : 'windows';
+    const platform = {
+      '1': 'Locked-In-Focus-linux-x64.zip',
+      '2': 'Locked-In-Focus-windows-x64.zip',
+      '3': 'Locked-In-Focus-macos-arm64.zip'
+    }[new URL(url).pathname.split('/').pop()];
     return new Response(null, {
       status: 302,
       headers: {
-        location: `https://release-assets.githubusercontent.com/${platform}.zip?sig=test`
+        location: `https://release-assets.githubusercontent.com/${platform}?sig=test`
       }
     });
   }
@@ -104,15 +119,16 @@ function createResponse() {
 }
 
 test('redirects completed purchases to the selected private release asset', async () => {
-  for (const [platform, order] of [
-    ['linux', 'LINUXORDER123'],
-    ['windows', 'WINDOWSORDER123']
+  for (const [platform, order, assetName] of [
+    ['linux', 'LINUXORDER123', 'Locked-In-Focus-linux-x64.zip'],
+    ['windows', 'WINDOWSORDER123', 'Locked-In-Focus-windows-x64.zip'],
+    ['macos', 'MACOSORDER123', 'Locked-In-Focus-macos-arm64.zip']
   ]) {
     const res = createResponse();
     await handler({ query: { order, platform } }, res);
 
     assert.equal(res.statusCode, 302);
-    assert.match(res.location, new RegExp(`${platform}\\.zip`));
+    assert.ok(res.location.endsWith(`/${assetName}?sig=test`));
   }
 });
 

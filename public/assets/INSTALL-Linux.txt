@@ -1,0 +1,36 @@
+LOCKED-IN FOCUS - LINUX x64
+
+INSTALL OR RUN THE APP
+
+1. Extract the Locked-In-Focus-linux-x64.zip archive.
+2. Choose the package that matches your distribution:
+   - Debian/Ubuntu: install
+     src-tauri/target/release/bundle/deb/Locked-In Focus_1.0.0_amd64.deb
+     with your package installer, or run:
+     sudo apt install "./src-tauri/target/release/bundle/deb/Locked-In Focus_1.0.0_amd64.deb"
+   - Fedora/RHEL: install
+     src-tauri/target/release/bundle/rpm/Locked-In Focus-1.0.0-1.x86_64.rpm
+     with your package installer, or run:
+     sudo dnf install "./src-tauri/target/release/bundle/rpm/Locked-In Focus-1.0.0-1.x86_64.rpm"
+   - Portable AppImage: open a terminal in the extracted folder and run:
+     chmod +x "./src-tauri/target/release/bundle/appimage/Locked-In Focus_1.0.0_amd64.AppImage"
+     "./src-tauri/target/release/bundle/appimage/Locked-In Focus_1.0.0_amd64.AppImage"
+3. After installing a package, launch Locked-In Focus from your applications
+   menu. Run the AppImage from its extracted location.
+
+INSTALL THE BROWSER EXTENSION
+
+The companion extension works with Google Chrome and Microsoft Edge.
+
+1. Launch Locked-In Focus and open its Website Blocking page.
+2. Choose "View Extension Location" and copy the folder path shown by the app.
+3. In Chrome, open chrome://extensions. In Edge, open edge://extensions.
+4. Turn on Developer mode, choose "Load unpacked", and select the extension
+   folder from step 2 (the folder containing manifest.json).
+5. Keep Locked-In Focus open and the extension enabled during a focus session.
+
+The extension enforces the app's website block list during active focus
+sessions. Other browsers need a compatible companion extension.
+
+Linux app monitoring requires X11, Hyprland, or Sway. Other Wayland
+compositors do not expose active-app information to this app.

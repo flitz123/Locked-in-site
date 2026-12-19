@@ -1,0 +1,27 @@
+LOCKED-IN FOCUS - macOS ARM64
+
+INSTALL THE APP
+
+1. Extract the Locked-In-Focus-macos-arm64.zip archive.
+2. Open
+   src-tauri/target/release/bundle/dmg/Locked-In Focus_1.0.0_aarch64.dmg.
+3. In the disk image window, drag Locked-In Focus to Applications.
+4. Open Locked-In Focus from Applications or Launchpad.
+
+This build targets Apple Silicon (ARM64). The app is not signed or notarized
+by this project, so macOS may show its normal Gatekeeper warning when opening
+it. Continue only if you trust the source of the app.
+
+INSTALL THE BROWSER EXTENSION
+
+The companion extension works with Google Chrome and Microsoft Edge.
+
+1. Launch Locked-In Focus and open its Website Blocking page.
+2. Choose "View Extension Location" and copy the folder path shown by the app.
+3. In Chrome, open chrome://extensions. In Edge, open edge://extensions.
+4. Turn on Developer mode, choose "Load unpacked", and select the extension
+   folder from step 2 (the folder containing manifest.json).
+5. Keep Locked-In Focus open and the extension enabled during a focus session.
+
+The extension enforces the app's website block list during active focus
+sessions. Other browsers need a compatible companion extension.

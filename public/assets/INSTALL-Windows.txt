@@ -1,0 +1,31 @@
+LOCKED-IN FOCUS - WINDOWS x64
+
+INSTALL THE APP
+
+1. Extract the Locked-In-Focus-windows-x64.zip archive.
+2. Choose one installation method:
+   - Recommended: run
+     src-tauri/target/release/bundle/msi/Locked-In Focus_1.0.0_x64_en-US.msi
+   - Or run
+     src-tauri/target/release/bundle/nsis/Locked-In Focus_1.0.0_x64-setup.exe
+   - Portable: extract
+     dist/portable/Locked-In-Focus-windows-x64.zip
+     and run Locked-In-Focus/locked-in-focus.exe.
+3. Launch Locked-In Focus from the Start menu, or run the portable executable.
+
+The portable app requires the Microsoft Edge WebView2 Runtime. It is normally
+included with Windows 10 and 11.
+
+INSTALL THE BROWSER EXTENSION
+
+The companion extension works with Google Chrome and Microsoft Edge.
+
+1. Launch Locked-In Focus and open its Website Blocking page.
+2. Choose "View Extension Location" and copy the folder path shown by the app.
+3. In Chrome, open chrome://extensions. In Edge, open edge://extensions.
+4. Turn on Developer mode, choose "Load unpacked", and select the extension
+   folder from step 2 (the folder containing manifest.json).
+5. Keep Locked-In Focus open and the extension enabled during a focus session.
+
+The extension enforces the app's website block list during active focus
+sessions. Other browsers need a compatible companion extension.

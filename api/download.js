@@ -7,6 +7,7 @@ const RELEASE_API =
   'https://api.github.com/repos/flitz123/Locked-in-focus-app/releases/latest';
 const PLATFORM_ASSETS = {
   linux: 'Locked-In-Focus-linux-x64.zip',
+  macos: 'Locked-In-Focus-macos-arm64.zip',
   windows: 'Locked-In-Focus-windows-x64.zip'
 };
 

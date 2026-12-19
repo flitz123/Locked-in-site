@@ -4,7 +4,7 @@
 
 - PayPal checkout for the Locked-In Focus App
 - PayPal order verification before download
-- Private GitHub Release downloads for Windows and Linux
+- Private GitHub Release downloads for Windows, Linux, and macOS (Apple Silicon)
 
 ## Local Development
 
